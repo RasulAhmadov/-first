@@ -1,105 +1,162 @@
+/* style.css */
+
+/* Universal selector - bütün elementlərə tətbiq olunur */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin: 0; /* Xarici boşluqları sıfırla */
+    padding: 0; /* Daxili boşluqları sıfırla */
+    box-sizing: border-box; /* Elementin ölçülərinə padding və border daxil edilir */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Yazı tipi ailəsi */
 }
 
+/* Bədən (əsas səhifə) tənzimləmələri */
 body {
-    font-family: Arial;
-   background-color:  #222831; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 20px;
-    flex-direction: column;
-    gap: 30px;
+    background-color: #f5f7fa; /* Arxa fon rəngi - açıq boz */
+    color: #333; /* Yazı rəngi - tünd boz */
+    line-height: 1.6; /* Sətirlər arası boşluq */
+    padding: 20px; /* Bədən ətrafında boşluq */
+    min-height: 100vh; /* Minimum hündürlük - tam ekran hündürlüyü */
 }
 
-main {
-    display: flex;
-    width: 90%;
-    max-width: 70%;
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-     gap:  40px;
+/* Əsas konteyner */
+.container {
+    max-width: 1200px; /* Maksimum en - responsivlik üçün */
+    margin: 0 auto; /* Mərkəzə çək */
+    padding: 20px; /* Daxili boşluq */
 }
 
-.sol {
-    flex: 1;
-    background: #2c3e50;
-    color: white;
-    padding: 30px;
-    text-align: center;
+/* Əsas başlıq */
+h1 {
+    text-align: center; /* Mətn mərkəzə çəkilsin */
+    color: #2c3e50; /* Rəng - tünd mavi-boz */
+    margin-bottom: 10px; /* Aşağı boşluq */
+    font-size: 2.5rem; /* Yazı ölçüsü */
 }
 
-.sol h1 {
-    margin-bottom: 20px;
-    font-size: 30px;
+/* Alt başlıq */
+.subtitle {
+    text-align: center; /* Mətn mərkəzə çəkilsin */
+    color: #7f8c8d; /* Rəng - açıq boz */
+    margin-bottom: 40px; /* Aşağı boşluq */
+    font-size: 1.1rem; /* Yazı ölçüsü */
 }
 
-.sol img {
-    width: 150px;
-    height: 150px;
-    background: #34495e;
-    border-radius: 10%;
-    margin-top: 20px;
+/* Kartların konteyneri */
+.cards-container {
+    display: grid; /* CSS Grid istifadə edirik */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Avtomatik sütunlar, hər biri minimum 300px */
+    gap: 30px; /* Kartlar arası boşluq */
+    margin-bottom: 40px; /* Aşağı boşluq */
 }
 
-.sag {
-    flex: 1;
-    padding: 30px;
+/* Fərdi kart */
+.card {
+    background-color: white; /* Arxa fon rəngi - ağ */
+    border-radius: 15px; /* Küncləri yumru et */
+    overflow: hidden; /* Kənara çıxan məzmunu gizlət */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Kölgə efekti */
+    
+    position: relative; /* Mövqe - konteyner kimi */
+    height: 100%; /* Hündürlük - tam */
+    display: flex; /* Flexbox istifadə et */
+    flex-direction: column; /* Elementləri şaquli düz */
 }
 
-.sag label {
-    display: block;
-    margin-bottom: 20px;
-    font-weight: bold;
+/* Kartın üzərinə gəldikdə (hover effekti) */
+.card:hover {
+    transform: translateY(-15px); /* Yuxarıya doğru 15px hərəkət */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); /* Daha böyük kölgə */
 }
 
-.sag input {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+/* Kart şəkli bölməsi */
+.card-image {
+    height: 200px; /* Sabit hündürlük */
+    overflow: hidden; /* Kənara çıxan hissəni gizlət */
+    position: relative; /* Mövqe - konteyner kimi */
 }
 
-.message {
-    height: 100px;
-}
-
-.sag button {
-    width: 100%;
-    padding: 12px;
-    background: #2c3e50;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 10px;
-}
-a{
-text-decoration: none;
-color: aqua;
-
-}
-a:hover{
-
-color: bisque;
- font-size: 40px;
- transition: 1s;
-
- 
-}
-footer{
-
-display: flex;
+/* Kartın şəkli */
+.card-image img {
+    width: 100%; /* En - 100% konteynerin */
+    height: 100%; /* Hündürlük - 100% konteynerin */
+    object-fit: cover; /* Şəkli konteynerə uyğunlaşdır (kəsmə ilə) */
+    transition: transform 0.5s ease; /* Transformasiya animasiyası */
 }
 
 
 
-i{
-   color: white;
+/* Kart etiketi (badge - yeni, endirim və s.) */
+.card-ikonu {
+    position: absolute; /* Mütləq mövqe - atasına nisbətən */
+    top: 15px; /* Yuxarıdan 15px */
+    right: 15px; /* Sağdan 15px */
+    background-color: #e74c3c; /* Arxa fon rəngi - qırmızı */
+    color: white; /* Yazı rəngi - ağ */
+    padding: 5px 12px; /* Daxili boşluq - yuxağı/aşağı 5px, sağ/sol 12px */
+    border-radius: 20px; /* Tam yumru künclər */
+    font-size: 0.8rem; /* Yazı ölçüsü */
+    font-weight: bold; /* Qalın yazı */
+    z-index: 2; /* Digər elementlərin üstündə olsun */
 }
+
+/* Kart məzmunu bölməsi */
+.card-content {
+    padding: 25px; /* Daxili boşluq */
+    flex-grow: 1; /* Boş yeri doldur */
+    display: flex; /* Flexbox istifadə et */
+    flex-direction: column; /* Elementləri şaquli düz */
+}
+
+/* Kart başlığı */
+.card-title {
+    font-size: 1.4rem; /* Yazı ölçüsü */
+    color: #2c3e50; /* Rəng - tünd mavi-boz */
+    margin-bottom: 10px; /* Aşağı boşluq */
+    font-weight: 700; /* Qalın yazı */
+}
+
+/* Kart təsviri */
+.card-description {
+    color: #7f8c8d; /* Rəng - açıq boz */
+    margin-bottom: 20px; /* Aşağı boşluq */
+    font-size: 0.95rem; /* Yazı ölçüsü */
+    flex-grow: 1; /* Boş yeri doldur */
+}
+
+/* Kart qiyməti */
+.card-qiymet {
+    font-size: 1.5rem; /* Yazı ölçüsü */
+    font-weight: 700; /* Qalın yazı */
+    color: #2c3e50; /* Rəng - tünd mavi-boz */
+    margin-bottom: 20px; /* Aşağı boşluq */
+}
+
+
+
+/* Kart düyməsi */
+.card-button {
+    background-color: #3498db; /* Arxa fon rəngi - mavi */
+    color: white; /* Yazı rəngi - ağ */
+    border: none; /* Çərçivə yox */
+    padding: 14px 20px; /* Daxili boşluq - yuxağı/aşağı 14px, sağ/sol 20px */
+    border-radius: 8px; /* Yumru künclər */
+    font-size: 1rem; /* Yazı ölçüsü */
+    font-weight: 600; /* Yarı-qalın yazı */
+    cursor: pointer; /* Siçan göstəricisi - əli */
+    
+    display: flex; /* Flexbox istifadə et */
+    align-items: center; /* Elementləri şaquli mərkəzlə */
+    justify-content: center; /* Elementləri üfüqi mərkəzlə */
+    gap: 10px; /* Elementlər arası boşluq */
+}
+
+/* Kart düyməsinin üzərinə gəldikdə */
+.card-button:hover {
+    background-color: #2980b9; /* Daha tünd mavi */
+    transform: scale(1.03); /* 3% böyüt */
+}
+
+/* Kart düyməsinə klik edəndə */
+.card-button:active {
+    transform: scale(0.98); /* 2% kiçilt */
+}
+

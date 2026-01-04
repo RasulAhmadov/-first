@@ -1,210 +1,242 @@
+/* style.css */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
-
-
-
-
 
 body {
-    background-color: #0a0a0a;
-    color: white;
-    font-family: Arial, sans-serif;
-    height: 100vh;
-    position: relative;
-    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-
-
-.container {
-    padding: 20px;
-    height: 100%;
-    position: relative;
-}
-
-
-
-
-header {
+/* Top Section - E5E5E5 (3/2 hissə) */
+.search-section {
+    background-color: #E5E5E5;
+    padding: 20px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    height: 33.33vh; /* Ümumi hündürlüyün 1/3 hissəsi */
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 500px;
+}
+
+.search-input {
+    padding: 12px 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex: 1;
+    font-size: 16px;
+    background-color: white;
+}
+
+.search-btn {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.search-btn:hover {
+    background-color: #555;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Middle Section - E5E5E5 (3/2 hissə) */
+.navigation-section {
+    background-color: #E5E5E5;
+    padding: 40px;
+    height: 33.33vh; /* Ümumi hündürlüyün 1/3 hissəsi */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nav-row {
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 40px;
 }
 
-
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+.nav-row:last-child {
+    margin-bottom: 0;
 }
 
-
-
-.logo-placeholder {
-    width: 40px;
-    height: 40px;
-    background-color: #222;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: 4px;
-}
-
-
-
-
-
-#logo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: none;
-}
-
-
-
-
-.logo-text {
-    font-size: 12px;
-    color: #666;
-}
-
-.anonyms {
-    font-size: 18px;
-    font-weight: normal;
-    letter-spacing: 1px;
-}
-
-
-
-
-
-
-.header-right {
-    text-align: right;
-}
-
-.name {
-    font-size: 14px;
-    color: #888;
-    letter-spacing: 1px;
-    line-height: 1.3;
-}
-
-
-
-
-
-
-
-.vertical-nav {
-    position: absolute;
-    right: 40px;
-    top: 50%;
-    transform: translateY(-50%);
+.nav-column {
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    z-index: 10;
+    gap: 15px;
+    flex: 1;
 }
 
-
-
-
-
-.vertical-text {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    text-orientation: mixed;
-    line-height: 1;
-    letter-spacing: 8px;
-    font-size: 16px;
-    color: #aaa;
+.nav-item {
     text-decoration: none;
-    font-weight: normal;
-    height: 120px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: #333;
+    font-size: 18px;
+    padding: 10px 0;
     transition: color 0.3s;
+    font-weight: 500;
 }
 
+.nav-item:hover {
+    color: #007bff;
+}
 
-
-
-.vertical-text:hover {
+/* Bottom Section - 2E2B2A (3/1 hissə) */
+.footer-section {
+    background-color: #2E2B2A;
+    text-align: center;
+    padding: 60px 20px;
+    height: 33.33vh; /* Ümumi hündürlüyün 1/3 hissəsi */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     color: white;
 }
 
+.footer-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.copyright {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .search-section {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        height: auto;
+        min-height: 30vh;
+    }
+    
+    .search-container {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .navigation-section {
+        padding: 20px;
+        height: auto;
+        min-height: 30vh;
+    }
+    
+    .nav-row {
+        flex-direction: column;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+    
+    .footer-section {
+        padding: 40px 20px;
+        height: auto;
+        min-height: 30vh;
+    }
+    
+    .footer-title {
+        font-size: 24px;
+    }
+    
+    .nav-item {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-input {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    .search-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .logo {
+        font-size: 24px;
+    }
+    
+    .footer-title {
+        font-size: 20px;
+    }
+    
+    .copyright {
+        font-size: 14px;
+    }
+}
 
 
 
 
 
 
-.image-section {
+
+
+
+
+
+
+
+
+ .footer{
+
+background-image: url(assets/Cover.png);
+ }
+
+ .maiin{
+
+
+    width: 100%;
+    height: 100vh;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 70vh;
-    margin-top: 20px;
-}
-
-.image-container {
-    position: relative;
-    width: 300px;
-    height: 300px;
-}
+    gap: 90px;
 
 
-#profile-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-}
+ }
 
+ .sol {
 
+    display: flex;
+    
+    flex-direction: column;
+ }
+ .sag{
+       width: 200px;
+       height: 150px;
+    display: flex;
+    align-items: end;
+    
+ }
+ .ftr{
 
-.bottom-left {
-    position: absolute;
-    bottom: 40px;
-    left: 40px;
-}
-
-.title {
-    font-size: 36px;
-    font-weight: normal;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-}
-
-
-
-
-.subtitle {
-    font-size: 18px;
-    color: #888;
-    letter-spacing: 0.5px;
-}
-
-
-
-
-.fon-image {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-
-}
+    color: #ccc;
+    font-size: 30px;
+ }
