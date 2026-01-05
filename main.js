@@ -1,44 +1,20 @@
-let bal  = prompt("balinizi yzin");
-
-if(bal > 90 && bal < ){
-    alert("elaci");
-    
-}
-
-if(bal > 70){
-    alert("zerbeci");
-    
-}
-
-if(bal > 50){
-    console.log("kafi");
-    
-}
-else{
-    alert("kesildiniz");
-    
+for (let i = 1; i <= 50; i++) {
+    if (i % 3 === 0 && i % 5 !== 0) {
+        console.log(i);
+    }
 }
 
 
 
 
-let t = prompt("temperatur");
-
-if(t > 35){
-    alert("cox isti");
-    
-}
-
-if(t > 20){
-    alert("isti");
-    
-}
-
-if(t > 0){
-    alert("soyuq");
-    
-}
-else{
-    alert("lap soyug");
-    
+for (let i = 1; i <= 100; i++) {
+    if (i % 3 === 0 && i % 5 === 0) {
+        console.log("FizzBuzz");
+    } else if (i % 3 === 0) {
+        console.log("Fizz");
+    } else if (i % 5 === 0) {
+        console.log("Buzz");
+    } else {
+        console.log(i);
+    }
 }
